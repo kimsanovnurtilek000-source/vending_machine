@@ -50,6 +50,9 @@ public class AppRunner {
 
         UniversalArray<Product> allowProducts = new UniversalArrayImpl<>();
         allowProducts.addAll(getAllowedProducts().toArray());
+        if (allowProducts.size() == 0) {
+            print("Ничего не купишь, кидай еще");
+        }
         chooseAction(allowProducts);
 
     }
