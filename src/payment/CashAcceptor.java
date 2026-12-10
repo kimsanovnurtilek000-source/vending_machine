@@ -14,6 +14,9 @@ public abstract class CashAcceptor implements PaymentAcceptor {
     public int accept(Scanner scanner) {
         System.out.println("Принимаются номиналы: " + Arrays.toString(denominations));
         System.out.println("Введите номинал (0 - отмена):");
+        if (!scanner.hasNextLine()) {
+            return 0;
+        }
         String line = scanner.nextLine().trim();
 
         int value;

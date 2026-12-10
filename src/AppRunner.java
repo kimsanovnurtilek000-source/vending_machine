@@ -70,6 +70,9 @@ public class AppRunner {
         print(" h - Выйти");
 
         String input = fromConsole().trim();
+        if (isExit) {
+            return;
+        }
         if (input.isEmpty()) {
             print("Вы ничего не ввели. Попробуйте еще раз.");
             return;
@@ -117,9 +120,13 @@ public class AppRunner {
         }
         print(" 0 - Отмена");
 
+        String input = fromConsole().trim();
+        if (isExit) {
+            return;
+        }
         int choice;
         try {
-            choice = Integer.parseInt(fromConsole().trim());
+            choice = Integer.parseInt(input);
         } catch (NumberFormatException e) {
             print("Нужно ввести номер способа оплаты.");
             return;
@@ -146,6 +153,10 @@ public class AppRunner {
     }
 
     private String fromConsole() {
+        if (!scanner.hasNextLine()) {
+            isExit = true;
+            return "";
+        }
         return scanner.nextLine();
     }
 
