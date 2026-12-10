@@ -1,0 +1,46 @@
+Команды Git, использованные при выполнении домашнего задания:
+
+# Клонирование форка
+git clone git@github.com:kimsanovnurtilek000-source/vending_machine.git
+
+# Просмотр состояния и веток
+git status
+git branch -a
+git log --oneline --all --graph
+
+# Переключение на рабочую ветку
+git checkout home_work_25
+
+# Добавление файлов в индекс и коммиты
+git add src/payment
+git commit -m "Added PaymentAcceptor interface and base CashAcceptor class"
+git mv src/model/CoinAcceptor.java src/payment/CoinAcceptor.java
+git add -A src
+git commit -m "Refactored CoinAcceptor to implement PaymentAcceptor"
+git add src/payment/BillAcceptor.java
+git commit -m "Added BillAcceptor for paper money"
+git add src/AppRunner.java
+git commit -m "Added balance top-up menu with coin and bill acceptors"
+git add src/AppRunner.java
+git commit -m "Fixed menu: exit with empty product list, empty input crash, unaffordable product message"
+git add src/util
+git commit -m "Fixed ArrayIndexOutOfBoundsException in UniversalArrayImpl.delete"
+
+# Удаление папки .idea из отслеживания (файлы остаются на диске)
+git rm -r --cached .idea
+git commit -m "Removed .idea folder from version control"
+
+# Слияние ветки в master и разрешение конфликта
+git checkout master
+git merge home_work_25
+git diff --name-only --diff-filter=U
+git add src/AppRunner.java
+git commit -m "Merged home_work_25 into master, resolved conflict in AppRunner"
+
+# Добавление файла с командами
+git add commands.txt
+git commit -m "Added commands.txt with used git commands"
+
+# Отправка в удаленный репозиторий
+git push origin home_work_25
+git push origin master
