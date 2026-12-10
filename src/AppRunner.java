@@ -18,7 +18,7 @@ public class AppRunner {
 
     private int balance = 0;
 
-    private static boolean isExit = false;
+    private boolean isExit = false;
 
     private AppRunner() {
         products.addAll(new Product[]{
@@ -37,7 +37,7 @@ public class AppRunner {
 
     public static void run() {
         AppRunner app = new AppRunner();
-        while (!isExit) {
+        while (!app.isExit) {
             app.startSimulation();
         }
     }
@@ -68,28 +68,46 @@ public class AppRunner {
         print(" a - Пополнить баланс");
         showActions(products);
         print(" h - Выйти");
-        String action = fromConsole().substring(0, 1);
+
+        String input = fromConsole().trim();
+        if (input.isEmpty()) {
+            print("Вы ничего не ввели. Попробуйте еще раз.");
+            return;
+        }
+        String action = input.substring(0, 1);
+
         if ("a".equalsIgnoreCase(action)) {
             topUpBalance();
             return;
         }
-        try {
-            for (int i = 0; i < products.size(); i++) {
-                if (products.get(i).getActionLetter().equals(ActionLetter.valueOf(action.toUpperCase()))) {
-                    balance -= products.get(i).getPrice();
-                    print("Вы купили " + products.get(i).getName());
-                    break;
-                } else if ("h".equalsIgnoreCase(action)) {
-                    isExit = true;
-                    break;
-                }
-            }
-        } catch (IllegalArgumentException e) {
-            print("Недопустимая буква. Попрбуйте еще раз.");
-            chooseAction(products);
+        if ("h".equalsIgnoreCase(action)) {
+            isExit = true;
+            return;
         }
 
+        for (int i = 0; i < products.size(); i++) {
+            Product product = products.get(i);
+            if (product.getActionLetter().getValue().equalsIgnoreCase(action)) {
+                balance -= product.getPrice();
+                print("Вы купили " + product.getName());
+                return;
+            }
+        }
 
+        if (findProduct(action) != null) {
+            print("Недостаточно средств. Пополните баланс.");
+        } else {
+            print("Недопустимая буква. Попробуйте еще раз.");
+        }
+    }
+
+    private Product findProduct(String letter) {
+        for (int i = 0; i < products.size(); i++) {
+            if (products.get(i).getActionLetter().getValue().equalsIgnoreCase(letter)) {
+                return products.get(i);
+            }
+        }
+        return null;
     }
 
     private void topUpBalance() {
