@@ -1,46 +1,107 @@
-Команды Git, использованные при выполнении домашнего задания:
+Команды Git, использованные при выполнении домашнего задания #25
 
-# Клонирование форка
-git clone git@github.com:kimsanovnurtilek000-source/vending_machine.git
+1. Получение проекта
+git clone https://github.com/kimsanovnurtilek000-source/vending_machine.git
+    - склонировать свой форк репозитория на компьютер
 
-# Просмотр состояния и веток
+2. Просмотр состояния и веток
 git status
+    - посмотреть текущую ветку и измененные файлы
 git branch -a
+    - посмотреть все локальные и удаленные ветки
 git log --oneline --all --graph
+    - посмотреть историю коммитов всех веток в виде графа
 
-# Переключение на рабочую ветку
+3. Работа в ветке home_work_25
 git checkout home_work_25
-
-# Добавление файлов в индекс и коммиты
+    - переключиться на ветку home_work_25 (локальная ветка создается из origin/home_work_25)
 git add src/payment
+    - добавить в индекс новый пакет payment: интерфейс PaymentAcceptor и класс CashAcceptor
 git commit -m "Added PaymentAcceptor interface and base CashAcceptor class"
+    - сохранить изменения коммитом
 git mv src/model/CoinAcceptor.java src/payment/CoinAcceptor.java
+    - перенести монетоприемник в пакет payment
 git add -A src
+    - добавить в индекс все изменения в папке src
 git commit -m "Refactored CoinAcceptor to implement PaymentAcceptor"
+    - монетоприемник теперь реализует общий интерфейс PaymentAcceptor
 git add src/payment/BillAcceptor.java
+    - добавить в индекс купюроприемник
 git commit -m "Added BillAcceptor for paper money"
+    - сохранить новый способ оплаты - купюры
 git add src/AppRunner.java
+    - добавить в индекс измененный AppRunner
 git commit -m "Added balance top-up menu with coin and bill acceptors"
+    - сохранить меню выбора способа оплаты
 git add src/AppRunner.java
+    - добавить в индекс исправленное меню
 git commit -m "Fixed menu: exit with empty product list, empty input crash, unaffordable product message"
+    - сохранить исправления меню: выход при нулевом балансе, пустой ввод, сообщение о нехватке денег
 git add src/util
+    - добавить в индекс исправленный UniversalArrayImpl
 git commit -m "Fixed ArrayIndexOutOfBoundsException in UniversalArrayImpl.delete"
-
-# Удаление папки .idea из отслеживания (файлы остаются на диске)
+    - сохранить исправление удаления элемента
 git rm -r --cached .idea
+    - убрать папку .idea из отслеживания git
 git commit -m "Removed .idea folder from version control"
+    - сохранить удаление .idea из репозитория
 
-# Слияние ветки в master и разрешение конфликта
+4. Слияние home_work_25 в master
 git checkout master
+    - переключиться на ветку master
 git merge home_work_25
+    - влить ветку home_work_25 в master, возник конфликт в src/AppRunner.java
 git diff --name-only --diff-filter=U
+    - посмотреть файлы с конфликтом
 git add src/AppRunner.java
+    - после исправления конфликта отметить файл как решенный
 git commit -m "Merged home_work_25 into master, resolved conflict in AppRunner"
-
-# Добавление файла с командами
+    - завершить слияние
 git add commands.txt
+    - добавить в индекс файл со списком команд
 git commit -m "Added commands.txt with used git commands"
-
-# Отправка в удаленный репозиторий
+    - сохранить файл со списком команд
 git push origin home_work_25
+    - отправить ветку home_work_25 на GitHub
 git push origin master
+    - отправить ветку master на GitHub
+
+5. Исправления после проверки кода (ветка home_work_25)
+git checkout home_work_25
+    - переключиться на ветку home_work_25
+git add src/payment/PaymentAcceptor.java src/payment/CashAcceptor.java
+    - добавить в индекс классы оплаты без комментариев
+git commit -m "Removed comments from payment classes"
+    - сохранить удаление комментариев
+git add src/AppRunner.java src/payment/CashAcceptor.java
+    - добавить в индекс проверку конца ввода через hasNextLine
+git commit -m "Fixed crash on end of input in menu and payment"
+    - программа больше не падает, если ввод закончился (Ctrl+D)
+git add src/AppRunner.java
+    - добавить в индекс сообщение для пустого списка товаров
+git commit -m "Added message when balance is not enough for any product"
+    - автомат пишет "Ничего не купишь, кидай еще", как описано в README
+git add commands.txt
+    - добавить этот файл в ветку home_work_25
+git commit -m "Described all used git commands in commands.txt"
+    - сохранить полный список команд с описанием
+
+6. Повторное слияние home_work_25 в master
+git checkout master
+    - переключиться на ветку master
+git merge home_work_25
+    - влить исправления в master, возник конфликт в commands.txt (файл добавлен в обеих ветках)
+git status
+    - посмотреть файлы с конфликтом
+git checkout --theirs commands.txt
+    - решить конфликт: оставить версию файла из ветки home_work_25
+git add commands.txt
+    - отметить конфликт как решенный
+git commit -m "Merge branch 'home_work_25'"
+    - завершить слияние
+git log --oneline --all --graph
+    - проверить историю обеих веток
+git push origin home_work_25
+    - отправить ветку home_work_25 на GitHub
+git push origin master
+    - отправить ветку master на GitHub
