@@ -3,10 +3,6 @@ package payment;
 import java.util.Arrays;
 import java.util.Scanner;
 
-/**
- * Базовый класс для приемников наличных, которые принимают
- * только определенные номиналы.
- */
 public abstract class CashAcceptor implements PaymentAcceptor {
     private final int[] denominations;
 
